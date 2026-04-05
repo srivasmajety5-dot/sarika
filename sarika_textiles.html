@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sarika Textiles — Premium Fabric Retail, Hyderabad</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #F5F1EA;
+    --gold: #C9A96E;
+    --gold-dark: #A07840;
+    --charcoal: #2C2B28;
+    --muted: #7A7670;
+    --border: rgba(44,43,40,0.12);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--charcoal); }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(250,247,242,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; letter-spacing: 0.04em; color: var(--charcoal); }
+  .nav-logo span { color: var(--gold-dark); font-style: italic; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--charcoal); }
+
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 100px 5% 60px; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 80% 50%, #EDE3D3 0%, transparent 70%); pointer-events: none; }
+  .hero-content { position: relative; max-width: 560px; }
+  .hero-eyebrow { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 20px; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(48px, 7vw, 80px); font-weight: 300; line-height: 1.1; color: var(--charcoal); margin-bottom: 24px; }
+  .hero-title em { font-style: italic; color: var(--gold-dark); }
+  .hero-sub { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 40px; max-width: 420px; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--charcoal); color: var(--cream); font-family: 'DM Sans', sans-serif; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; padding: 14px 28px; border: none; cursor: pointer; transition: background 0.2s; text-decoration: none; }
+  .hero-cta:hover { background: var(--gold-dark); }
+  .hero-cta-ghost { display: inline-flex; align-items: center; gap: 10px; background: transparent; color: var(--charcoal); font-family: 'DM Sans', sans-serif; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; padding: 14px 28px; border: 1px solid var(--charcoal); cursor: pointer; transition: all 0.2s; text-decoration: none; margin-left: 16px; }
+  .hero-cta-ghost:hover { background: var(--charcoal); color: var(--cream); }
+  .hero-visual { position: absolute; right: 5%; top: 50%; transform: translateY(-50%); width: min(400px, 40vw); display: flex; flex-direction: column; gap: 16px; }
+  .hero-card { background: var(--warm-white); border: 1px solid var(--border); padding: 24px; }
+  .hero-card-label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 8px; }
+  .hero-card-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; }
+  .hero-card-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .hero-badge { display: inline-block; background: var(--gold); color: var(--warm-white); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; margin-top: 12px; }
+
+  section { padding: 80px 5%; }
+  .section-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 12px; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 4vw, 48px); font-weight: 300; line-height: 1.2; margin-bottom: 16px; }
+  .section-title em { font-style: italic; }
+  .section-sub { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: 500px; }
+  .divider { width: 48px; height: 1px; background: var(--gold); margin: 24px 0; }
+
+  .collections { background: var(--warm-white); }
+  .collections-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+  .collection-card { border: 1px solid var(--border); background: var(--cream); overflow: hidden; cursor: pointer; transition: transform 0.25s; }
+  .collection-card:hover { transform: translateY(-4px); }
+  .collection-swatch { height: 180px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 32px; font-style: italic; color: rgba(255,255,255,0.7); }
+  .collection-info { padding: 20px; }
+  .collection-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; margin-bottom: 4px; }
+  .collection-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .collection-price { font-size: 13px; color: var(--gold-dark); margin-top: 12px; font-weight: 500; }
+
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 48px; border: 1px solid var(--border); }
+  .feature-item { padding: 32px; border-right: 1px solid var(--border); }
+  .feature-item:last-child { border-right: none; }
+  .feature-icon { font-size: 24px; margin-bottom: 16px; }
+  .feature-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; margin-bottom: 8px; }
+  .feature-text { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  .testimonials { background: var(--charcoal); color: var(--cream); }
+  .testimonials .section-label { color: var(--gold); }
+  .testimonials .section-title { color: var(--cream); }
+  .testimonials .divider { background: var(--gold); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 48px; }
+  .testimonial-card { border: 1px solid rgba(255,255,255,0.12); padding: 28px; }
+  .testimonial-text { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-style: italic; line-height: 1.6; margin-bottom: 20px; }
+  .testimonial-author { font-size: 13px; color: var(--gold); letter-spacing: 0.06em; }
+
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .form-group input, .form-group textarea, .form-group select { background: var(--warm-white); border: 1px solid var(--border); padding: 12px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--charcoal); outline: none; transition: border-color 0.2s; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--gold); }
+  .form-group textarea { height: 100px; resize: none; }
+  .form-submit { background: var(--charcoal); color: var(--cream); font-family: 'DM Sans', sans-serif; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; padding: 14px 32px; border: none; cursor: pointer; width: fit-content; transition: background 0.2s; }
+  .form-submit:hover { background: var(--gold-dark); }
+  .contact-info p { font-size: 14px; color: var(--muted); line-height: 1.8; }
+  .contact-detail { display: flex; flex-direction: column; gap: 20px; margin-top: 32px; }
+  .contact-item { display: flex; flex-direction: column; gap: 3px; }
+  .contact-item-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dark); }
+  .contact-item-value { font-size: 14px; color: var(--charcoal); }
+
+  footer { background: var(--charcoal); color: rgba(255,255,255,0.5); padding: 32px 5%; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.08); }
+  footer .logo { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: var(--cream); }
+  footer .logo span { color: var(--gold); font-style: italic; }
+  footer p { font-size: 12px; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-visual { display: none; }
+    .collections-grid, .features-grid, .testimonials-grid, .contact-wrap { grid-template-columns: 1fr; }
+    .features-grid { border: none; gap: 1px; background: var(--border); }
+    .feature-item { border-right: none; background: var(--cream); }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><span>Sarika</span> Textiles</div>
+  <ul class="nav-links">
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Premium Textile Retail · Hyderabad</p>
+    <h1 class="hero-title">Fabric that tells a <em>story</em></h1>
+    <p class="hero-sub">Curated collections of fine silks, cottons, and handlooms — sourced with care, crafted for life.</p>
+    <div>
+      <a href="#collections" class="hero-cta">Explore Collections</a>
+      <a href="#contact" class="hero-cta-ghost">Contact Us</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-card-label">New Arrival</div>
+      <div class="hero-card-title">Banarasi Silk Collection</div>
+      <div class="hero-card-sub">Pure silk with traditional zari work</div>
+      <div class="hero-badge">₹2,400 / metre</div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label">Bestseller</div>
+      <div class="hero-card-title">Handloom Khadi</div>
+      <div class="hero-card-sub">Organic cotton, naturally dyed</div>
+      <div class="hero-badge">₹680 / metre</div>
+    </div>
+  </div>
+</section>
+
+<section class="collections" id="collections">
+  <div class="section-label">Our Collections</div>
+  <h2 class="section-title">Timeless <em>fabrics</em>, every occasion</h2>
+  <div class="divider"></div>
+  <p class="section-sub">From bridal silks to everyday cottons, we carry an extensive range of fabrics for every need and budget.</p>
+  <div class="collections-grid">
+    <div class="collection-card">
+      <div class="collection-swatch" style="background: linear-gradient(135deg, #8B1A1A, #C0392B);">Silk</div>
+      <div class="collection-info">
+        <div class="collection-name">Silk & Brocades</div>
+        <div class="collection-desc">Banarasi, Kanjivaram, Mysore silk — perfect for bridal and festive wear.</div>
+        <div class="collection-price">From ₹1,800 / metre</div>
+      </div>
+    </div>
+    <div class="collection-card">
+      <div class="collection-swatch" style="background: linear-gradient(135deg, #2C5F4A, #3A7D58);">Cotton</div>
+      <div class="collection-info">
+        <div class="collection-name">Cotton & Khadi</div>
+        <div class="collection-desc">Handlooms, block prints, and organic weaves for everyday elegance.</div>
+        <div class="collection-price">From ₹450 / metre</div>
+      </div>
+    </div>
+    <div class="collection-card">
+      <div class="collection-swatch" style="background: linear-gradient(135deg, #4A3728, #7A5C42);">Linen</div>
+      <div class="collection-info">
+        <div class="collection-name">Linen & Blends</div>
+        <div class="collection-desc">Lightweight and breathable — curated for formal and casual wear alike.</div>
+        <div class="collection-price">From ₹620 / metre</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-label">Why Choose Sarika</div>
+  <h2 class="section-title">Quality you can <em>feel</em></h2>
+  <div class="divider"></div>
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feature-icon">✦</div>
+      <div class="feature-title">Curated Selection</div>
+      <p class="feature-text">Every fabric is hand-picked from trusted weavers across India, ensuring consistent quality and authentic craftsmanship.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">◈</div>
+      <div class="feature-title">Expert Guidance</div>
+      <p class="feature-text">Our experienced staff helps you pick the right fabric for the right occasion — from weddings to workwear.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">◉</div>
+      <div class="feature-title">Fair Pricing</div>
+      <p class="feature-text">Direct sourcing from weavers means you get premium fabrics at honest, competitive prices without compromise.</p>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="section-label">Customer Reviews</div>
+  <h2 class="section-title">Trusted by thousands across <em>Hyderabad</em></h2>
+  <div class="divider"></div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <p class="testimonial-text">"The Kanjivaram silk I bought for my daughter's wedding was absolutely stunning. The quality was exceptional and the staff helped us choose perfectly."</p>
+      <div class="testimonial-author">— Lakshmi Reddy, Banjara Hills</div>
+    </div>
+    <div class="testimonial-card">
+      <p class="testimonial-text">"Best fabric shop in Hyderabad. I've been coming here for 5 years and the quality has always been consistent. Their khadi collection is unmatched."</p>
+      <div class="testimonial-author">— Priya Sharma, Jubilee Hills</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-wrap">
+    <div>
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Visit us or <em>reach out</em></h2>
+      <div class="divider"></div>
+      <div class="contact-info">
+        <p>We'd love to help you find the perfect fabric. Stop by our store or drop us a message and we'll get back to you shortly.</p>
+        <div class="contact-detail">
+          <div class="contact-item">
+            <div class="contact-item-label">Address</div>
+            <div class="contact-item-value">123 Textile Market, Abids, Hyderabad — 500001</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-label">Phone</div>
+            <div class="contact-item-value">+91 98765 43210</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-label">Store Hours</div>
+            <div class="contact-item-value">Mon – Sat: 10am – 8pm<br>Sunday: 11am – 6pm</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value">hello@sarikatextiles.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Priya Sharma" />
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" placeholder="+91 98765 43210" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>What are you looking for?</label>
+        <select>
+          <option>Silk & Brocades</option>
+          <option>Cotton & Khadi</option>
+          <option>Linen & Blends</option>
+          <option>Other / Not Sure</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us more about your requirement..."></textarea>
+      </div>
+      <button class="form-submit">Send Enquiry</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo"><span>Sarika</span> Textiles</div>
+  <p>© 2026 Sarika Textiles, Hyderabad. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
